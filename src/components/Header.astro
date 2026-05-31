@@ -244,7 +244,7 @@ const currentPath = Astro.url.pathname;
     const html = document.documentElement;
 
     function getTheme() {
-      return localStorage.getItem(KEY) || "system";
+      return localStorage.getItem(KEY) || "light";
     }
 
     function applyTheme(theme) {

@@ -50,7 +50,7 @@ const showPopup = marketing.popup?.enabled && !!marketing.popup?.title;
     <script is:inline define:vars={{ consentRequired }}>
       (function () {
         try {
-          var t = localStorage.getItem("theme-preference") || "system";
+          var t = localStorage.getItem("theme-preference") || "light";
           var c = document.documentElement.classList;
           c.add(t === "dark" ? "theme-dark" : t === "light" ? "theme-light" : "theme-system");
         } catch (e) {}

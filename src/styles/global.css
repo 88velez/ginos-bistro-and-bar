@@ -417,7 +417,11 @@ a:hover { color: var(--color-accent-dark); }
   border-bottom: 1px solid rgba(45, 19, 20, 0.08) !important;
 }
 
-:root.theme-dark .site-header,
+:root.theme-dark .site-header {
+  background: rgba(18, 9, 10, 0.85) !important;
+  border-bottom: 1px solid rgba(234, 226, 214, 0.08) !important;
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not(.theme-light) .site-header {
     background: rgba(18, 9, 10, 0.85) !important;
@@ -427,27 +431,34 @@ a:hover { color: var(--color-accent-dark); }
 
 /* Custom luxury dark mode variables */
 :root.theme-dark[data-preset="luxury"] {
-  --color-bg: #12090a;
-  --color-bg-alt: #1d1011;
-  --color-bg-dark: #080404;
-  --color-text: #eae3e3;
-  --color-text-muted: #a39596;
-  --color-text-inverse: #12090a;
-  --color-border: #2c1a1b;
+  --color-primary: #dfb15b;        /* Champagne gold for elegant, highly legible titles */
+  --color-primary-dark: #b58c40;   /* Muted gold for focus/hovers */
+  --color-primary-light: #fdfbf7;  /* High-contrast highlight color */
+  --color-bg: #150b0c;             /* Softer deep espresso base to reduce eye strain */
+  --color-bg-alt: #221213;         /* Warm chocolate cards and alternate sections */
+  --color-bg-dark: #0a0405;        /* Rich speakeasy black for header/footer backgrounds */
+  --color-text: #f5ece1;           /* Warm-toned bright cream text (very high legibility) */
+  --color-text-muted: #c7b8b9;     /* Highly readable muted warm gray */
+  --color-text-inverse: #150b0c;   /* Dark contrast for golden buttons */
+  --color-border: #3d2426;         /* Soft warm borders */
 }
 
 @media (prefers-color-scheme: dark) {
   html[data-preset="luxury"] .theme-system,
   html[data-preset="luxury"]:root:not(.theme-light):not(.theme-dark) {
-    --color-bg: #12090a;
-    --color-bg-alt: #1d1011;
-    --color-bg-dark: #080404;
-    --color-text: #eae3e3;
-    --color-text-muted: #a39596;
-    --color-text-inverse: #12090a;
-    --color-border: #2c1a1b;
+    --color-primary: #dfb15b;
+    --color-primary-dark: #b58c40;
+    --color-primary-light: #fdfbf7;
+    --color-bg: #150b0c;
+    --color-bg-alt: #221213;
+    --color-bg-dark: #0a0405;
+    --color-text: #f5ece1;
+    --color-text-muted: #c7b8b9;
+    --color-text-inverse: #150b0c;
+    --color-border: #3d2426;
   }
 }
+
 
 /* High-contrast and gold accents */
 .btn-accent {
