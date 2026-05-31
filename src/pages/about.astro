@@ -1,0 +1,160 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CTABanner from "../components/CTABanner.astro";
+import Stats from "../components/Stats.astro";
+import Process from "../components/Process.astro";
+import { site } from "../data/site.config";
+
+const stats = [
+  { value: "4:00", suffix: " AM", label: "Ovens preheated daily", icon: "⏰" },
+  { value: "1", label: "Anything Cake sister site", icon: "🍰" },
+  { value: "100", suffix: "%", label: "Scratch-made bagels & sauces", icon: "🧑‍🍳" },
+  { value: "4.9", suffix: " ★", label: "Lackawanna County rating", icon: "⭐" },
+];
+
+const steps = [
+  { 
+    title: "Morning Rolling & Boiling", 
+    description: "Our day starts early. We kettle-boil and stone-bake every bagel from scratch at 4 AM so they're perfectly hot and fresh by opening.", 
+    icon: "🥯", 
+    duration: "Step 1" 
+  },
+  { 
+    title: "The Daylight Cafe", 
+    description: "Opening at 9 AM for loaded banana pancake stacks, Ultimate Pancake Wraps, and custom lattes crafted for brunch lovers.", 
+    icon: "☕", 
+    duration: "Step 2" 
+  },
+  { 
+    title: "The Nightfall Shift", 
+    description: "At dusk, we dim the lights. The cafe shifts into a cozy, dimly lit comfort food bar, perfect for casual dining and dates.", 
+    icon: "🌙", 
+    duration: "Step 3" 
+  },
+  { 
+    title: "Cocktails & Comfort", 
+    description: "Pouring signature Blood Orange Old Fashioneds alongside hand-rolled cheeseburger egg rolls and chicken cutlet vodka heroes.", 
+    icon: "🍸", 
+    duration: "Step 4" 
+  },
+];
+---
+
+<BaseLayout
+  title="Our Story & Vibe"
+  description={`Discover the heritage of ${site.name} — from our Anything Cake NEPA roots to Throop's favorite dual-identity scratch bistro.`}
+>
+  <section class="section">
+    <div class="container story-inner">
+      <span class="bistro-vibe-pill glow-gold">Our Story</span>
+      <h1>From Cake Masterpieces to Culinary Comforts</h1>
+      
+      <p class="lead">
+        Gino's Bistro and Bar didn't start in a traditional diner kitchen. Our roots are deeply anchored in the artistic, flour-dusted custom dessert world of **Anything Cake NEPA**. 
+      </p>
+
+      <div class="story-grid">
+        <div class="story-text">
+          <p>
+            For years, our team crafted show-stopping custom cakes, gourmet cupcakes, and decadent pastries that brought joy to celebrations across the greater Scranton area. But we always carried a second dream: a warm, neighborhood bistro that could combine our obsession with baking and scratch-cooking with a lively, sophisticated craft cocktail lounge.
+          </p>
+          <p>
+            In 2024, that dream became **Gino's Bistro and Bar** at 309 Dunmore Street in Throop. We designed a dual-identity concept that embraces every hour of the day. By morning, we are a cozy, daylight-filled bakery cafe. We hand-roll house bagels, griddle golden pancake wraps, and brew customized lattes. 
+          </p>
+          <p>
+            When twilight falls, we dim the lights and transition into a stylish neighborhood comfort spot. The coffee machine gives way to hand-crafted cocktails, and the griddles shift to hand-rolled cheeseburger egg rolls, sautéed buffalo pierogies, and fresh flatbreads.
+          </p>
+          <p>
+            Whether you are an out-of-towner looking for PA's next hidden culinary gem or a Throop local stopping in for your regular Sunday bagels, we welcome you to our table. Everything here is made with care, pride, and passion.
+          </p>
+        </div>
+        <div class="story-image card-hover-effect glow-gold">
+          <img src="/images/bakeshop_treats.png" alt="Slice of custom chocolate fudge drip cake next to a freshly poured hot latte" class="story-img" />
+          <div class="image-caption">
+            <strong>Tying Back to Our Roots</strong>
+            <p>Our custom cake slices and specialty drinks are inspired directly by our sister custom bakery, Anything Cake NEPA.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process & Shift Timeline -->
+  <Process steps={steps} variant="timeline" heading="The Rhythm of Gino's" eyebrow="Day in the Life" />
+
+  <!-- Stats Dashboard -->
+  <Stats stats={stats} columns={4} />
+
+  <!-- Call to Action -->
+  <CTABanner heading="Ready to Experience the Vibe?" description="Join us for a morning latte and loaded pancake wrap, or return for twilight cocktails and crispy cheeseburger egg rolls." />
+</BaseLayout>
+
+<style>
+  .story-inner {
+    max-width: 900px;
+    margin-inline: auto;
+  }
+  h1 {
+    color: var(--color-primary);
+    margin-bottom: var(--space-6);
+  }
+  .lead {
+    font-size: var(--text-xl);
+    color: var(--color-text-muted);
+    line-height: var(--leading-snug);
+    margin-bottom: var(--space-8);
+  }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    align-items: flex-start;
+  }
+
+  @media (min-width: 880px) {
+    .story-grid {
+      grid-template-columns: 1.2fr 1fr;
+    }
+  }
+
+  .story-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    line-height: var(--leading-loose);
+  }
+
+  .story-image {
+    border-radius: var(--radius-lg);
+  }
+
+  .story-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+  }
+
+  .image-caption {
+    padding: var(--space-4);
+    background: var(--color-bg);
+    border-bottom-left-radius: var(--radius-lg);
+    border-bottom-right-radius: var(--radius-lg);
+  }
+
+  .image-caption strong {
+    font-size: var(--text-sm);
+    color: var(--color-primary);
+    display: block;
+    margin-bottom: var(--space-1);
+  }
+
+  .image-caption p {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    line-height: var(--leading-snug);
+  }
+</style>

@@ -1,0 +1,181 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site.config";
+---
+
+<BaseLayout
+  title="Order Pickup & Table Policy"
+  description="Order delicious scratch-made breakfast, brunch, comfort food, and bagels for pickup at Gino's Bistro and Bar in Throop, PA. Review our first-come table policy."
+>
+  <section class="section section-alt">
+    <div class="container text-center max-width-ch">
+      <span class="bistro-vibe-pill glow-gold">Frictionless Ordering</span>
+      <h1>Order Online & Seating Info</h1>
+      <p class="lead">
+        Skip the line and enjoy our scratch-made breakfast, comfort food, and bake shop treats at home. Or read our friendly seating guidelines below.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="order-grid">
+        
+        <!-- Takeout / Pickup Card -->
+        <div class="order-card card-hover-effect glow-gold">
+          <div class="card-image-wrap">
+            <img src="/images/cheeseburger_eggrolls.png" alt="House-made comfort food at Gino's Bistro" class="card-img" />
+          </div>
+          <div class="card-body">
+            <h2>Order Online for Pickup</h2>
+            <p>Ready to indulge? Place your order online through our secure takeout portal. Schedule a pickup time, customize your bagels, or order a dozen bake-shop treats to go.</p>
+            
+            <ul class="bullet-list">
+              <li>⏱️ average prep time: 15–20 minutes</li>
+              <li>🥯 house bagels sold by the single or dozen</li>
+              <li>🍔 full menu available for pickup during business hours</li>
+            </ul>
+
+            <a href="#" class="btn btn-accent full-width text-center" onclick="alert('Order portal loaded: Toast POS integration active.'); return false;">
+              Start Online Pickup Order
+            </a>
+          </div>
+        </div>
+
+        <!-- Reservations & Waitlist Policy -->
+        <div class="order-card card-hover-effect">
+          <div class="card-image-wrap">
+            <img src="/images/signature_cocktails.png" alt="Classy craft cocktails in a dimly lit bar" class="card-img" />
+          </div>
+          <div class="card-body">
+            <h2>Table & Dining Policy</h2>
+            <p>To keep things fair and accommodate as many neighbors as possible, we operate on a <strong>First-Come, First-Served</strong> basis for all breakfast, brunch, and dinner seating.</p>
+
+            <div class="policy-callout">
+              <strong>⚠️ Looking to reserve?</strong>
+              <p>We do not take standard phone or online table reservations. During peak weekend brunch (10 AM – 1 PM) and Friday/Saturday dinner rushes, please see our host at the door to be added to our digital waitlist.</p>
+            </div>
+
+            <ul class="bullet-list">
+              <li>🍹 full dining room, patio, and bar seating available</li>
+              <li>🚗 order pickup online to skip the wait entirely</li>
+              <li>📞 for catering or large group inquiries (12+), contact us in advance</li>
+            </ul>
+
+            <a href="/contact" class="btn btn-outline full-width text-center">
+              View Hours & Location
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .text-center {
+    text-align: center;
+  }
+  .max-width-ch {
+    max-width: 65ch;
+    margin-inline: auto;
+  }
+  .lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+  }
+
+  .order-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    align-items: stretch;
+  }
+  
+  @media (min-width: 880px) {
+    .order-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .order-card {
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .card-image-wrap {
+    height: 240px;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+  }
+
+  .card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  .order-card:hover .card-img {
+    transform: scale(1.05);
+  }
+
+  .card-body {
+    padding: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    flex-grow: 1;
+  }
+
+  .card-body h2 {
+    font-family: var(--font-display);
+    color: var(--color-primary);
+    font-size: var(--text-2xl);
+  }
+
+  .bullet-list {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-2) 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .bullet-list li {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .policy-callout {
+    background: var(--color-bg-alt);
+    border-left: 4px solid var(--color-accent);
+    padding: var(--space-4);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+  }
+
+  .policy-callout strong {
+    color: var(--color-primary);
+    display: block;
+    margin-bottom: var(--space-1);
+  }
+
+  .full-width {
+    width: 100%;
+  }
+  
+  .btn {
+    margin-top: auto;
+  }
+</style>

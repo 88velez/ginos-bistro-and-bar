@@ -1,0 +1,257 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { site } from "../data/site.config";
+
+const dayLabels: Record<string, string> = {
+  monday: "Monday", tuesday: "Tuesday", wednesday: "Wednesday",
+  thursday: "Thursday", friday: "Friday", saturday: "Saturday", sunday: "Sunday",
+};
+
+// URL-encoded address for Google Maps embed (309 Dunmore Street, Throop, PA 18512)
+const mapAddress = encodeURIComponent(`${site.address.street}, ${site.address.city}, ${site.address.state} ${site.address.zip}`);
+---
+
+<BaseLayout
+  title="Contact, Location & Hours"
+  description={`Find Gino's Bistro and Bar in Throop, PA. Get our address, contact phone, operating hours, and styled Google Maps location.`}
+>
+  <section class="section">
+    <div class="container">
+      
+      <div class="contact-grid">
+        
+        <!-- Left Side: Bistro Info & Hours -->
+        <div class="info-column">
+          <span class="bistro-vibe-pill glow-gold">Find Us</span>
+          <h1>Hours & Location</h1>
+          <p class="lead">Stop by for hot griddled pancakes or dim-lit twilight cocktails. We are nestled in the heart of Throop, PA.</p>
+          
+          <ul class="contact-info-list">
+            <li>
+              <strong>📍 Gino's Bistro (Dining & Takeout)</strong>
+              <span>
+                {site.address.street}<br />
+                {site.address.city}, {site.address.state} {site.address.zip}
+              </span>
+            </li>
+            <li>
+              <strong>📞 Bistro & Takeout Line</strong>
+              <a href={`tel:${site.phone.replace(/\D/g, "")}`}>{site.phoneDisplay}</a>
+            </li>
+            <li style="margin-top: 15px; border-top: 1px dashed var(--color-border); padding-top: 15px;">
+              <strong>📍 Anything Cake NEPA (Custom Bakeshop Shop)</strong>
+              <span>
+                {site.addressBakery.street}<br />
+                {site.addressBakery.city}, {site.addressBakery.state} {site.addressBakery.zip}
+              </span>
+            </li>
+            <li>
+              <strong>📞 Custom Cake & Dessert Line</strong>
+              <a href={`tel:${site.phoneBakery.replace(/\D/g, "")}`}>{site.phoneBakeryDisplay}</a>
+            </li>
+            <li style="margin-top: 15px; border-top: 1px dashed var(--color-border); padding-top: 15px;">
+              <strong>📧 Primary Email Contact</strong>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </li>
+            <li>
+              <strong>📸 Instagram</strong>
+              <a href={site.social.instagram} target="_blank" rel="noopener noreferrer">@ginosbistronepa</a>
+            </li>
+          </ul>
+
+          <div class="hours-box card-hover-effect">
+            <h3>Bistro Hours</h3>
+            <div class="hours-split-details">
+              <p>🍳 <strong>Breakfast & Brunch</strong><br />9:00 AM – 1:30 PM (Wed–Fri)<br />9:00 AM – 3:00 PM (Sat & Sun)</p>
+              <p style="margin-top: 10px;">🍔 <strong>Lunch & Dinner</strong><br />11:30 AM – 9:00 PM (Wed–Sun)</p>
+            </div>
+            <hr class="hours-divider" style="border: 0; border-top: 1px dashed var(--color-border); margin: 15px 0;" />
+            <ul class="contact-hours-list">
+              {Object.entries(site.hours).map(([day, hrs]) => (
+                <li class:list={[{ "closed-day": hrs === "Closed" }]}>
+                  <span>{dayLabels[day]}</span>
+                  <strong>{hrs}</strong>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right Side: Interactive Maps & Form -->
+        <div class="map-column">
+          <div class="map-container glow-gold">
+            <!-- Premium Responsive Google Maps iframe embedding 309 Dunmore St, Throop, PA -->
+            <iframe
+              title="Gino's Bistro and Bar Google Maps Location"
+              width="100%"
+              height="350"
+              style="border:0; border-radius: var(--radius-lg);"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src={`https://www.google.com/maps/embed/v1/place?key=&q=${mapAddress}&zoom=16`}
+              srcdoc={`
+                <style>
+                  * { box-sizing: border-box; margin: 0; padding: 0; }
+                  html, body { width: 100%; height: 100%; overflow: hidden; font-family: system-ui, -apple-system, sans-serif; background: #fdfbf7; }
+                  .fallback-map { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; color: #2d1314; }
+                  .fallback-map h4 { font-size: 18px; margin-bottom: 8px; font-family: serif; color: #2d1314; }
+                  .fallback-map p { font-size: 14px; color: #5e5152; margin-bottom: 16px; }
+                  .map-btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 20px; background: #dfb15b; color: #12090a; text-decoration: none; border-radius: 30px; font-weight: 600; font-size: 13px; border: 1px solid #b58c40; box-shadow: 0 4px 10px rgba(223, 177, 91, 0.2); }
+                </style>
+                <div class="fallback-map">
+                  <h4>📍 Gino's Bistro & Bar</h4>
+                  <p>309 Dunmore Street, Throop, PA 18512</p>
+                  <a href="https://maps.google.com/?q=${mapAddress}" target="_blank" class="map-btn">
+                    Open in Google Maps
+                  </a>
+                </div>
+              `}
+            >
+            </iframe>
+          </div>
+
+          <div class="catering-inquiry-box card-hover-effect">
+            <ContactForm heading="Catering & Bakeshop Inquiries" />
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    align-items: flex-start;
+  }
+
+  @media (min-width: 880px) {
+    .contact-grid {
+      grid-template-columns: 1fr 1.2fr;
+    }
+  }
+
+  .info-column {
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1 {
+    color: var(--color-primary);
+    margin-bottom: var(--space-4);
+  }
+
+  .lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-8);
+  }
+
+  .contact-info-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-8) 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .contact-info-list li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: var(--text-base);
+  }
+
+  .contact-info-list strong {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .contact-info-list a {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+  .contact-info-list a:hover {
+    color: var(--color-accent-dark);
+  }
+
+  /* Hours Table */
+  .hours-box {
+    background: var(--color-bg-alt);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6) var(--space-8);
+  }
+
+  .hours-box h3 {
+    font-family: var(--font-display);
+    color: var(--color-primary);
+    margin-bottom: var(--space-4);
+    font-size: var(--text-lg);
+  }
+
+  .contact-hours-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .contact-hours-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--text-sm);
+    border-bottom: 1px solid rgba(45, 19, 20, 0.08);
+    padding-bottom: var(--space-2);
+  }
+  .contact-hours-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .contact-hours-list span {
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+  .contact-hours-list strong {
+    color: var(--color-primary);
+  }
+
+  .closed-day span {
+    color: rgba(94, 81, 82, 0.5);
+  }
+  .closed-day strong {
+    color: rgba(45, 19, 20, 0.4);
+    font-weight: 500;
+  }
+
+  /* Right Side: Map & Form */
+  .map-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .map-container {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    height: 350px;
+    border: 1px solid var(--color-border);
+  }
+
+  .catering-inquiry-box {
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+  }
+</style>

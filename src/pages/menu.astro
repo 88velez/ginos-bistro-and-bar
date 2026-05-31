@@ -1,0 +1,432 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site.config";
+
+const categories = [
+  { id: "breakfast", label: "Breakfast & Brunch" },
+  { id: "lunch-dinner", label: "Lunch & Dinner" },
+  { id: "bake-shop", label: "Bake Shop Treats" },
+  { id: "cocktails", label: "Cocktails & Sips" }
+];
+
+const menuData = {
+  breakfast: [
+    {
+      section: "Rise & Shine",
+      items: [
+        { title: "Two Egg Breakfast", price: "$8.50", desc: "Two eggs (any way) w/ white, rye, cinnamon raisin, home fries and choice of meat.", favorite: true, veg: false },
+        { title: "Single Egg", price: "$1.50", desc: "any way (add cheese +$1.00)", favorite: false, veg: true },
+        { title: "Single Jumbo Pancake", price: "$4.25", desc: "One griddled jumbo fluffy pancake served with warm butter.", favorite: false, veg: true },
+        { title: "Shorty Stack", price: "$7.25", desc: "Two jumbo fluffy pancakes w/ butter (add choc chips, sprinkles, bananas +$1.00 each)", favorite: false, veg: true },
+        { title: "Bacon", price: "$3.95", desc: "4 pieces of crispy bacon", favorite: false, veg: false },
+        { title: "Sausage Patty", price: "$2.75", desc: "Savory country pork sausage patty", favorite: false, veg: false },
+        { title: "Home Fries", price: "$3.95", desc: "fresh chopped potatoes w/ house seasoning", favorite: false, veg: true },
+        { title: "House Made Bagel", price: "Butter $3.75 | CC $4.25", desc: "House-baked bagels, fresh daily. Served with butter or cream cheese.", favorite: true, veg: true },
+        { title: "Add Home Fries to Any Meal", price: "$2.50", desc: "Add a side of fresh chopped potatoes with house seasoning.", favorite: false, veg: true }
+      ]
+    },
+    {
+      section: "Sunrise Favorites",
+      note: "Choice of fresh bagel, English muffin, white, rye, croissant",
+      items: [
+        { title: "BEC. SEC. TEC.", price: "$8.95", desc: "Two eggs over easy with your choice of bacon, Taylor ham, Ham, or sausage and cheese (available all day)", favorite: true, veg: false },
+        { title: "Sunrise BLT", price: "$9.95", desc: "Texas Toast, bacon, field greens, garlic ooli [aioli], tomato, egg and cheese served w/ chips or pasta (available all day)", favorite: true, veg: false },
+        { title: "Monte Christo", price: "$10.95", desc: "Ham, Swiss, Cheddar, Dijon & Raspberry Jam between two thick cuts of bread dredged in egg and grilled served w/ chips or pasta", favorite: false, veg: false },
+        { title: "Wake Up Quesadilla", price: "$11.25", desc: "Two large tortillas stuffed and grilled w/ sausage, scrambled eggs, cheese, peppers and onions, sriracha aoli & pico", favorite: true, veg: false },
+        { title: "Ultimate Pancake Wrap", price: "$11.95", desc: "Large tortilla stuffed and rolled w/ a pancake, 2 eggs, sausage, hashbrown and cheese served w/ sriracha maple syrup", favorite: false, veg: false },
+        { title: "M.Y.O Hash Bowl", price: "$10.95", desc: "Base: smashed hashbrowns, eggs, cheese • (1) Meat: bacon, sausage, ham • (3) add ons: spinach, peppers, onions, mushrooms, broccoli, tomato, hot peppers • +$.50 for each additional add on", favorite: false, veg: false }
+      ]
+    },
+    {
+      section: "Eggscelent Omelettes",
+      note: "served w/ white, rye, wheat, or cinnamon raisin",
+      items: [
+        { title: "Egg and Cheese Omelette", price: "$8.95", desc: "4 eggs your choice of cheese", favorite: false, veg: true },
+        { title: "South of the Border Omelette", price: "$10.95", desc: "4 eggs, peppers, onions, cheddar cheese & pico (add sour cream +$.50)", favorite: false, veg: true },
+        { title: "Garden Omelette", price: "$10.95", desc: "4 eggs, peppers, onions, mushrooms, broccoli & mozzarella cheese", favorite: false, veg: true },
+        { title: "M.Y.O Omelette (Make Your Own)", price: "$10.95", desc: "4 eggs • (1) choice of mozz, american, prov, cheddar, swiss • (1) choice of bacon, ham, sausage • (3) add ons: peppers, onions, broccoli, tomato, hot peppers, mushrooms, jalapeno, tomato, pico, sour cream, wing sauce • +$1.00 for additional meat • +$.50 for additional add ons", favorite: false, veg: false }
+      ]
+    },
+    {
+      section: "Sweet Sensations",
+      note: "Your choice of 2 plate sized pancakes or 3 pieces of french toast",
+      items: [
+        { title: "Barrel of Monkeys", price: "$9.95", desc: "Fresh bananas, chocolate chips, whipped cream, choco & vanilla sauce", favorite: true, veg: true },
+        { title: "Salty Monkey", price: "$9.95", desc: "Fresh bananas, salted caramel, vanilla sauce, & whipped cream", favorite: false, veg: true },
+        { title: "Cereal Killer", price: "$10.25", desc: "Your choice of fruity pebble, cinnamon toast crunch, or corn flakes w/ vanilla sauce and whipped cream", favorite: true, veg: true },
+        { title: "Fruit Stand", price: "$10.25", desc: "Fresh Strawberries or Blueberries w/ a compote & whipped cream", favorite: false, veg: true },
+        { title: "Nutty Professor", price: "$9.95", desc: "Nutella, Oreo crumbles, vanilla sauce and whipped cream", favorite: false, veg: true },
+        { title: "Campfire", price: "$9.95", desc: "Chocolate chips, graham crackers, toasted marshmallows, chocolate syrup & whipped cream", favorite: false, veg: true },
+        { title: "Peanut Butter Meltaway", price: "$10.25", desc: "Peanut butter sauce, reese pieces, chocolate chips, vanilla & choco sauce, whipped cream", favorite: true, veg: true },
+        { title: "Plain French Toast", price: "$7.25", desc: "powdered sugar and whipped cream", favorite: false, veg: true }
+      ]
+    },
+    {
+      section: "Kids Menu (12 and under)",
+      items: [
+        { title: "Shorty Stack w/ Meat", price: "$5.50", desc: "choice of sprinkle, choc chip, plain, blueberry, or banana w/ bacon, sausage, or ham", favorite: false, veg: false },
+        { title: "Egg and Choice of Meat", price: "$5.00", desc: "(2) eggs your way, choice of bacon, sausage, or ham w/ rye, white, or cinnamon raisin", favorite: false, veg: false },
+        { title: "Plain French Toast", price: "$5.00", desc: "(2) slices of french toast w/ whipped cream", favorite: false, veg: true },
+        { title: "Grilled Cheese", price: "$5.50", desc: "Classic toasted grilled cheese served with crispy fries", favorite: false, veg: true },
+        { title: "Chicken Tenders", price: "$6.99", desc: "Golden fried chicken tenders served with crispy fries", favorite: false, veg: false },
+        { title: "Cheeseburger", price: "$6.50", desc: "Kids single beef patty cheeseburger served with crispy fries", favorite: false, veg: false },
+        { title: "PBJ", price: "$5.50", desc: "Toasted peanut butter and jelly served with fruit", favorite: false, veg: true }
+      ]
+    }
+  ],
+  "lunch-dinner": [
+    {
+      section: "Roll Call",
+      items: [
+        { title: "Nacho 'Yo Tray", price: "$10.95", desc: "A tray of house made chips, layered with queso, shredded cheese, jalapeños, corn, lettuce, tomato & sriracha aioli • Beef or chicken +$2.75 [Try it buffalo style!]", favorite: true, veg: true },
+        { title: "Mozzie Angles", price: "$8.50", desc: "Mozz triangles fried to perfection w/ marinara", favorite: false, veg: true },
+        { title: "Jumbo Bavarian Pretzel", price: "$9.50", desc: "served w/ queso & honey mustard", favorite: false, veg: true },
+        { title: "Pickle Spears", price: "$7.50", desc: "5 spears deep fried and seasoned w/ sriracha ranch", favorite: false, veg: true },
+        { title: "Spinach Artichoke Dip", price: "$9.95", desc: "House made dip w/ cream cheese, asiago, mozzarella cheese, topped w/ breadcrumbs and baked to perfection served w/ chips", favorite: false, veg: true },
+        { title: "French Onion Soup", price: "$6.50", desc: "(seasonal, ask server for availability)", favorite: false, veg: false },
+        { title: "Buffalo Pierogis", price: "$9.95", desc: "Fried cheese pierogi, baked w/ mild sauce and mozz cheese", favorite: true, veg: true },
+        { title: "Buffalo Cauliflower", price: "$9.95", desc: "Crispy fried cauliflower w/ your choice of sauce and blue cheese or ranch", favorite: false, veg: true }
+      ]
+    },
+    {
+      section: "Loaded Spud Bar",
+      items: [
+        { title: "OG Fries or Tots", price: "$5.95", desc: "Your choice of spud, house seasoned", favorite: false, veg: true },
+        { title: "Garlic Parm Spuds", price: "$7.95", desc: "Smothered in house made garlic & parm sauce w/ parm cheese", favorite: false, veg: true },
+        { title: "Buffalo Gino Spuds", price: "$8.95", desc: "Your choice of wing sauce & covered in queso", favorite: true, veg: true },
+        { title: "Hot Honey Bacon Spuds", price: "$8.95", desc: "Drizzled in hot honey & ranch, piled w/ fresh bacon pieces", favorite: false, veg: false },
+        { title: "Blooming Fries", price: "$8.50", desc: "Smothered in queso, sauteed onions, & covered in our house bloom bloom sauce", favorite: true, veg: true },
+        { title: "Old Bay Spuds", price: "$5.95", desc: "seasoned to perfection w/ old bay", favorite: false, veg: true }
+      ]
+    },
+    {
+      section: "Flatbreads",
+      items: [
+        { title: "Parm Caprese Flatbread", price: "$9.50", desc: "Fresh tomato, fresh mozz slices, balsamic glaze & parm cheese (kick it up a notch and add pesto!)", favorite: false, veg: true },
+        { title: "Hot Honey BBQ Flatbread", price: "$9.50", desc: "Mozz cheese, hot honey carmelized chicken, feta, sriracha aioli, & pickled red onions", favorite: true, veg: false },
+        { title: "G-Steak Flatread", price: "$9.50", desc: "Garlic Toasted, mozz cheese, grilled premium steak, onions & peppers, sriracha aioli", favorite: false, veg: false }
+      ]
+    },
+    {
+      section: "Wings & Bites",
+      items: [
+        { title: "Wings On The Bone", price: "Market Price", desc: "Fried and tossed in your favorite house made sauce (Ask Server)", favorite: false, veg: false },
+        { title: "Buffalo Gino Bites", price: "$11.95", desc: "1 lb Fresh house cut chicken, lightly floured, tossed in your favorite sauce served w/ bc and celery", favorite: true, veg: false }
+      ]
+    },
+    {
+      section: "Gourmet 1/2 lb Burgers",
+      note: "All burgers are made with two 4oz patties on buttered NJ brioche buns and topped with the freshest ingredients / price includes a side of fries",
+      items: [
+        { title: "Plain Gino", price: "$10.95", desc: "Two 4oz patties, lettuce, tomato, onion (adds cheese +$1.00)", favorite: false, veg: false },
+        { title: "Mushroom Melt", price: "$12.95", desc: "Two 4oz patties, with sautéed mushrooms, garlic aioli & melted Swiss", favorite: false, veg: false },
+        { title: "Up and At 'Em", price: "$14.25", desc: "Two 4oz patties, american cheese, fried egg, bacon, lettuce, tomato, onion, & mayo", favorite: true, veg: false },
+        { title: "Texan", price: "$13.95", desc: "Two 4oz patties, cheddar cheese, crispy onion straws, sriracha aioli, bbq sauce, jalapeno slices and bacon", favorite: true, veg: false },
+        { title: "Poppin' Jalapeno", price: "$13.95", desc: "Two 4oz patties, cheddar cheese, jalapeno slices, bacon, sriracha aioli & cream cheese", favorite: true, veg: false },
+        { title: "Rueben Melt", price: "$12.95", desc: "Two 4oz patties, grilled sauerkraut, 1000 island dressing & pickles between two garlic toasted Rye bread", favorite: false, veg: false }
+      ]
+    },
+    {
+      section: "Handhelds",
+      note: "Add fries or tots $2.75 | Wrap it up! Turn any handheld into a wrap",
+      items: [
+        { title: "6 Steak", price: "$12.95", desc: "12 oz of premium steak or chicken w/ american cheese & cheese sauce on a fresh hero. • Add ons: onions, mushrooms, hot or sweet peppers, mayo, lettuce, tomato $.50 each. Extra cheese $1.00", favorite: true, veg: false },
+        { title: "Buffalo G", price: "$12.95", desc: "12 oz of fresh chicken, your fav sauce & american cheese on a fresh NJ hero (add blue cheese $1.00)", favorite: false, veg: false },
+        { title: "Chicken Ala Vodka", price: "$13.95", desc: "House breaded chicken, vodka sauce, fresh mozz cheese, shredded mozz cheese and parm cheese toasted on a NJ hero", favorite: true, veg: false },
+        { title: "Caprese Ciabatta", price: "$10.95", desc: "Garlic butter toasted ciabatta, fresh tomato, fresh mozz, roasted red pepper, field greens, garlic aioli & balsamic glaze served w/ pasta or chips (Make it a chicken pesto! +$2.00)", favorite: false, veg: true },
+        { title: "Loaded Up BLT", price: "$8.95", desc: "Two garlic toasted texas toast, piled high w/ bacon, lettuce, tomato & mayo served w/ pasta or chips", favorite: false, veg: false },
+        { title: "Grilled Cheese", price: "$5.95", desc: "Classic melted cheese on bread. Add bacon $2.00, add tomato .50", favorite: false, veg: true }
+      ]
+    },
+    {
+      section: "Lighter Note",
+      note: "Salad dressings: caesar, ranch, sriracha ranch, blue cheese, poppyseed, apple cider, balsamic, italian, honey mustard / add chicken or beef 2.75 each",
+      items: [
+        { title: "Tossed Salad", price: "(S) $4.95 | (L) $8.95", desc: "mixed greens, cucumber, tomato, shredded cheese, croutons & craisins", favorite: false, veg: true },
+        { title: "Perfect Pear", price: "$11.95", desc: "mixed greens, feta, pear, candied walnuts, craisins", favorite: true, veg: true },
+        { title: "South of the Border", price: "$11.95", desc: "mixed greens, tortilla strips, sauteed peppers, red onion & corn", favorite: false, veg: true },
+        { title: "Caesar Crunch", price: "$11.95", desc: "two romaine boats, asiago, crushed croutons, parm cheese & Caesar dressing", favorite: true, veg: true },
+        { title: "Chopped BLT", price: "$10.95", desc: "mixed greens, shredded cheese, bacon, tomato, croutons", favorite: false, veg: false },
+        { title: "Buffalo G Salad", price: "$13.95", desc: "mixed greens, house breaded chicken, your fav sauce, shredded cheese, chopped celery, cucumber, tomato", favorite: false, veg: false }
+      ]
+    },
+    {
+      section: "Wraps",
+      note: "served w/ chips or pasta",
+      items: [
+        { title: "Honey Dijon Chicken", price: "$10.99", desc: "Crispy house breaded chicken or grilled chicken, pickles, onion straws, honey dijon mustard, field greens, tomato", favorite: true, veg: false },
+        { title: "Chicken Bacon Ranch", price: "$10.99", desc: "Crispy house breaded chicken or grilled chicken, bacon, ranch, field greens", favorite: false, veg: false },
+        { title: "Chicken Caesar", price: "$10.99", desc: "Crispy house breaded chicken or grilled chicken, field greens, asiago, croutons, caesar dressing", favorite: false, veg: false }
+      ]
+    }
+  ],
+  "bake-shop": [
+    {
+      section: "Custom Bake Shop Treats",
+      items: [
+        { title: "Anything Cake NEPA Specialty Slice", price: "$6.50", desc: "A gourmet slice of our famous custom custom-designed cakes, featuring rotating flavors weekly from rich chocolate fudge to vanilla bean berry.", favorite: true, veg: true },
+        { title: "Artisanal Cupcakes", price: "$3.50", desc: "Freshly baked custom bakeshop cupcakes with luxurious, whipped buttercream frosting. Ask your server for today's seasonal flavors.", favorite: false, veg: true },
+        { title: "House Bagel Basket", price: "$9.50", desc: "Half-dozen of our daily fresh house-made bagels served warm with whipped cream cheese, organic local honey, and sweet farm butter.", favorite: false, veg: true },
+        { title: "Bistro Signature Latte", price: "$4.75", desc: "Double shot of house-roasted espresso with velvety steamed milk, custom Madagascar vanilla bean syrup, and a golden honey drizzle.", favorite: true, veg: true },
+        { title: "Lavender Honey Macchiato", price: "$5.00", desc: "Bold espresso layered over steamed milk, organic floral lavender syrup, and premium Lackawanna County wildflower honey.", favorite: false, veg: true }
+      ]
+    }
+  ],
+  cocktails: [
+    {
+      section: "Handcrafted Cocktails",
+      items: [
+        { title: "Anything Cake Espresso Martini", price: "$12.00", desc: "Vanilla bean infused vodka, freshly brewed dark-roast espresso, Kahlúa, and a sweet custom pastry-dusted cookie rim. Indulgent and bold.", favorite: true, veg: true },
+        { title: "Throop Sunset Old Fashioned", price: "$13.00", desc: "Premium small-batch bourbon, muddled blood orange, organic cherry, bitters, and a splash of Pennsylvania maple syrup over a crystal ice sphere.", favorite: true, veg: true },
+        { title: "Rosemary Honey Gold Fizz", price: "$11.00", desc: "Craft botanical gin, fresh lemon juice, rosemary-infused wildflower honey syrup, and sparkling prosecco, garnished with an aromatic fresh rosemary sprig.", favorite: false, veg: true },
+        { title: "Wildflower Mule", price: "$10.50", desc: "Local Scranton-distilled vodka, fresh squeezed lime juice, blood orange puree, and ginger beer, served in a cold copper mug.", favorite: false, veg: true },
+        { title: "Cozy Bistro Hot Toddy", price: "$9.50", desc: "Spiced dark rum, muddled lemon, whole cloves, and warm local Lackawanna County honey. Perfect for a relaxing evening cozy-up.", favorite: false, veg: true }
+      ]
+    }
+  ]
+};
+---
+
+<BaseLayout
+  title="Culinary Menu"
+  description="Explore Gino's Bistro and Bar's dynamic menu. Enjoy fresh house-made bagels and creative brunch by day, and craft cocktails and comfort food by night."
+>
+  <!-- Hero Section -->
+  <section class="menu-hero section-alt">
+    <div class="container text-center">
+      <span class="bistro-vibe-pill glow-gold">Made from Scratch Daily</span>
+      <h1>Our Culinary Menu</h1>
+      <p class="lead">
+        We bridge two worlds: a scratch-made morning bakery and brunch spot by day, and a stylish comfort-food and cocktail bar by night. Bridging our heritage from **Anything Cake NEPA** directly to your table.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Tabbed Menu Section -->
+  <section class="section">
+    <div class="container">
+      
+      <!-- Interactive Tabs -->
+      <div class="menu-tab-container">
+        {categories.map((cat, idx) => (
+          <button 
+            class:list={["menu-tab-btn", { active: idx === 0 }]} 
+            data-target={cat.id}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      <!-- Categories Container -->
+      <div class="menu-content-wrapper">
+        
+        {Object.entries(menuData).map(([catId, sections], idx) => (
+          <div 
+            id={catId} 
+            class:list={["menu-category-section", { active: idx === 0 }]}
+          >
+            {sections.map((sect) => (
+              <div class="menu-section-group">
+                <h2 class="menu-section-heading">{sect.section}</h2>
+                {sect.note && <p class="menu-section-note">{sect.note}</p>}
+                
+                <div class="menu-grid">
+                  {sect.items.map((item) => (
+                    <div class="menu-item-card card-hover-effect">
+                      <div>
+                        <div class="menu-item-header">
+                          <div class="menu-item-title-row">
+                            <h3 class="menu-item-title">{item.title}</h3>
+                            <div class="badge-wrapper">
+                              {item.favorite && (
+                                <span class="badge badge-favorite" title="Popular Item">
+                                  ★ Popular
+                                </span>
+                              )}
+                              {item.veg && (
+                                <span class="badge badge-veg" title="Vegetarian Friendly">
+                                  🌱 Veg
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                          <span class="menu-item-price">{item.price}</span>
+                        </div>
+                        <p class="menu-item-desc">{item.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
+
+      </div>
+
+      <!-- Addon/Footer warnings matching the physical menu -->
+      <div class="menu-warnings-container">
+        <div class="warning-box">
+          <p>⚠️ <strong>Allergen Notice:</strong> We are not an allergen free facility. Your food may have come in contact with peanuts, tree nuts, shellfish, fish, gluten & other common allergens. Please consult with your server with any questions.</p>
+        </div>
+        <div class="warning-box">
+          <p>ℹ️ <strong>Consumer Advisory:</strong> Consumption of undercooked meat, poultry, eggs, or seafood may increase the risk of food-borne illnesses. Alert your server if you have special dietary requirements.</p>
+        </div>
+        <div class="warning-box">
+          <p>💳 <strong>Card Payment Info:</strong> There will be a 3.5% service fee added to all CC transactions. Prices may increase/decrease without prior notice due to fluctuation and market pricing. Please inquire with server with any questions, thank you!</p>
+        </div>
+      </div>
+
+      <!-- Order CTA Banner -->
+      <div class="menu-takeout-banner glow-gold anim-scale-in">
+        <div class="banner-content">
+          <h3>Skip the Wait — Order Pickup Online!</h3>
+          <p>Bring the Bistro experience home. Our full breakfast, comfort food, and bake shop treats are available for easy online pickup.</p>
+        </div>
+        <a href="/order" class="btn btn-accent">Order Online Now</a>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .menu-hero {
+    padding-block: var(--space-16) var(--space-12);
+    text-align: center;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .menu-hero h1 {
+    color: var(--color-primary);
+    margin-bottom: var(--space-4);
+  }
+  .menu-hero .lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    max-width: 72ch;
+    margin-inline: auto;
+  }
+  .text-center {
+    text-align: center;
+  }
+
+  .badge-wrapper {
+    display: flex;
+    gap: var(--space-1);
+    flex-wrap: wrap;
+  }
+
+  /* Subcategory groups */
+  .menu-section-group {
+    margin-bottom: var(--space-12);
+  }
+  
+  .menu-section-heading {
+    font-family: var(--font-handwritten, "Patrick Hand", cursive);
+    font-size: var(--text-2xl);
+    color: var(--color-primary);
+    border-bottom: 2px dashed var(--color-accent);
+    padding-bottom: var(--space-2);
+    margin-bottom: var(--space-4);
+    text-transform: capitalize;
+    letter-spacing: 0.05em;
+  }
+
+  .menu-section-note {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    font-style: italic;
+    margin-top: calc(-1 * var(--space-2));
+    margin-bottom: var(--space-6);
+  }
+
+  /* Warning elements matching physical menu footers */
+  .menu-warnings-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    margin-block: var(--space-12) var(--space-8);
+  }
+  @media (min-width: 768px) {
+    .menu-warnings-container {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .warning-box {
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4) var(--space-6);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    line-height: var(--leading-snug);
+  }
+
+  .warning-box strong {
+    color: var(--color-primary);
+  }
+
+  /* Takeout Banner */
+  .menu-takeout-banner {
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+    padding: var(--space-8);
+    border-radius: var(--radius-lg);
+    margin-top: var(--space-16);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    text-align: center;
+    border: 1px solid var(--color-accent-dark);
+  }
+  
+  .menu-takeout-banner h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    color: var(--color-accent);
+    margin-bottom: var(--space-2);
+  }
+  .menu-takeout-banner p {
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 60ch;
+  }
+
+  @media (min-width: 880px) {
+    .menu-takeout-banner {
+      flex-direction: row;
+      text-align: left;
+      padding: var(--space-8) var(--space-12);
+    }
+    .menu-takeout-banner .btn {
+      flex-shrink: 0;
+    }
+  }
+</style>
+
+<script>
+  // Tab toggle logic
+  const tabs = document.querySelectorAll(".menu-tab-btn");
+  const categories = document.querySelectorAll(".menu-category-section");
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      // Remove active class from all tabs
+      tabs.forEach(t => t.classList.remove("active"));
+      // Add active to clicked tab
+      tab.classList.add("active");
+
+      // Hide all category sections
+      const targetId = tab.getAttribute("data-target");
+      categories.forEach(cat => {
+        cat.classList.remove("active");
+        if (cat.id === targetId) {
+          cat.classList.add("active");
+        }
+      });
+    });
+  });
+</script>

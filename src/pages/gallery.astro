@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Gallery from "../components/Gallery.astro";
+
+const galleryItems = [
+  { src: "https://placehold.co/800x600/1a3a5c/ffffff?text=Project+1", alt: "Description of project 1", title: "Project Name", description: "Brief description of the work", category: "Interior" },
+  { src: "https://placehold.co/800x600/2d5a8a/ffffff?text=Project+2", alt: "Description of project 2", title: "Project Name", description: "Brief description of the work", category: "Exterior" },
+  { src: "https://placehold.co/800x600/d97706/ffffff?text=Project+3", alt: "Description of project 3", title: "Project Name", description: "Brief description of the work", category: "Interior" },
+  { src: "https://placehold.co/800x600/0f2540/ffffff?text=Project+4", alt: "Description of project 4", title: "Project Name", description: "Brief description of the work", category: "Commercial" },
+  { src: "https://placehold.co/800x600/b45309/ffffff?text=Project+5", alt: "Description of project 5", title: "Project Name", description: "Brief description of the work", category: "Exterior" },
+  { src: "https://placehold.co/800x600/1a3a5c/ffffff?text=Project+6", alt: "Description of project 6", title: "Project Name", description: "Brief description of the work", category: "Commercial" },
+  { src: "https://placehold.co/800x600/2d5a8a/ffffff?text=Project+7", alt: "Description of project 7", title: "Project Name", description: "Brief description of the work", category: "Interior" },
+  { src: "https://placehold.co/800x600/d97706/ffffff?text=Project+8", alt: "Description of project 8", title: "Project Name", description: "Brief description of the work", category: "Exterior" },
+  { src: "https://placehold.co/800x600/0f2540/ffffff?text=Project+9", alt: "Description of project 9", title: "Project Name", description: "Brief description of the work", category: "Commercial" },
+];
+---
+
+<BaseLayout title="Gallery" description="Browse our portfolio of completed projects.">
+  <Gallery
+    eyebrow="Our work"
+    heading="Portfolio"
+    items={galleryItems}
+    columns={3}
+  />
+</BaseLayout>

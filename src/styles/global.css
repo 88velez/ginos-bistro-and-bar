@@ -1,0 +1,631 @@
+/* ============================================================
+   DESIGN TOKENS — change these to rebrand the entire site.
+   Every component reads from these variables.
+   ============================================================ */
+
+:root {
+  /* ---- Brand colors ---- */
+  --color-primary: #1a3a5c;        /* Main brand color (buttons, headings accent) */
+  --color-primary-dark: #0f2540;
+  --color-primary-light: #2d5a8a;
+  --color-accent: #d97706;         /* Highlight color (CTAs, links) */
+  --color-accent-dark: #b45309;
+
+  /* ---- Neutrals ---- */
+  --color-bg: #ffffff;
+  --color-bg-alt: #f7f7f5;         /* Section alternation */
+  --color-bg-dark: #0f1419;
+  --color-text: #1a1a1a;
+  --color-text-muted: #5a5a5a;
+  --color-text-inverse: #ffffff;
+  --color-border: #e5e5e5;
+
+  /* ---- Status ---- */
+  --color-success: #10b981;
+  --color-error: #ef4444;
+
+  /* ---- Typography ---- */
+  --font-display: "Fraunces", Georgia, serif;          /* Headings — swap for brand personality */
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  1.875rem;
+  --text-4xl:  2.5rem;
+  --text-5xl:  3.25rem;
+  --text-6xl:  4.5rem;
+
+  --leading-tight:  1.15;
+  --leading-snug:   1.35;
+  --leading-normal: 1.6;
+  --leading-loose:  1.85;
+
+  /* ---- Spacing scale ---- */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* ---- Layout ---- */
+  --container-max: 1200px;
+  --container-narrow: 720px;
+  --container-padding: clamp(1rem, 4vw, 2rem);
+
+  /* ---- Radii ---- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* ---- Shadows ---- */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.12);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 500ms;
+}
+
+/* ============================================================
+   DARK MODE — activated via class or system preference
+   ============================================================ */
+
+@media (prefers-color-scheme: dark) {
+  .theme-system,
+  :root:not(.theme-light):not(.theme-dark) {
+    --color-bg: #0f1419;
+    --color-bg-alt: #1a1f26;
+    --color-bg-dark: #080b0e;
+    --color-text: #e5e5e5;
+    --color-text-muted: #9ca3af;
+    --color-text-inverse: #0f1419;
+    --color-border: #2a2f36;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.5);
+  }
+}
+
+:root.theme-dark {
+  --color-bg: #0f1419;
+  --color-bg-alt: #1a1f26;
+  --color-bg-dark: #080b0e;
+  --color-text: #e5e5e5;
+  --color-text-muted: #9ca3af;
+  --color-text-inverse: #0f1419;
+  --color-border: #2a2f36;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.5);
+}
+
+:root.theme-light {
+  /* keeps default light values */
+}
+
+/* ============================================================
+   THEME PRESETS — selectable via the `data-preset` attribute.
+   Set automatically from `site.theme` in BaseLayout. Kept on a
+   SEPARATE attribute from dark mode (which uses the `.theme-dark`
+   class) so the two can coexist.
+   ============================================================ */
+
+/* Professional (default) — already set in :root */
+
+/* Playful / Creative */
+html[data-preset="creative"] {
+  --color-primary: #7c3aed;
+  --color-primary-dark: #5b21b6;
+  --color-primary-light: #a78bfa;
+  --color-accent: #ec4899;
+  --color-accent-dark: #db2777;
+}
+
+/* Natural / Earthy */
+html[data-preset="natural"] {
+  --color-primary: #2d6a4f;
+  --color-primary-dark: #1b4332;
+  --color-primary-light: #52b788;
+  --color-accent: #d4a373;
+  --color-accent-dark: #bc8a5f;
+}
+
+/* Luxury / Premium (Custom Bistro & Bar Theme) */
+html[data-preset="luxury"] {
+  --color-primary: #2d1314;        /* Rich dark espresso / mahogany */
+  --color-primary-dark: #1b0a0b;   /* Midnight roast */
+  --color-primary-light: #522d2f;  /* Velvet marsala red */
+  --color-accent: #dfb15b;         /* Sparkling champagne / honey syrup gold */
+  --color-accent-dark: #b58c40;    /* Dark honey gold */
+  --color-bg: #fdfbf7;             /* Soft warm cafe oatmeal */
+  --color-bg-alt: #f5f2eb;         /* Creamy warm accent background */
+  --color-bg-dark: #12090a;        /* Midnight speakeasy black */
+  --color-text: #1d1818;           /* Charcoal brown for readable contrast */
+  --color-text-muted: #5e5152;     /* Velvet taupe */
+  --color-border: #eae2d6;         /* Organic warm border */
+  --font-display: "Patrick Hand SC", "Patrick Hand", cursive; /* Replicates menu title font */
+  --font-handwritten: "Patrick Hand", cursive;               /* Replicates menu headings */
+}
+
+/* Medical / Clean */
+html[data-preset="medical"] {
+  --color-primary: #0e7c7b;
+  --color-primary-dark: #0a5f5e;
+  --color-primary-light: #17a2a1;
+  --color-accent: #2563eb;
+  --color-accent-dark: #1d4ed8;
+}
+
+/* ============================================================
+   SCROLL ANIMATIONS
+   ============================================================ */
+
+.anim-fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s var(--ease-out),
+              transform 0.6s var(--ease-out);
+}
+
+.anim-fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.anim-fade-in-left {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity 0.6s var(--ease-out),
+              transform 0.6s var(--ease-out);
+}
+
+.anim-fade-in-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.anim-fade-in-right {
+  opacity: 0;
+  transform: translateX(24px);
+  transition: opacity 0.6s var(--ease-out),
+              transform 0.6s var(--ease-out);
+}
+
+.anim-fade-in-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.anim-scale-in {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.5s var(--ease-out),
+              transform 0.5s var(--ease-out);
+}
+
+.anim-scale-in.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade-in,
+  .anim-fade-in-left,
+  .anim-fade-in-right,
+  .anim-scale-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background var(--duration-base) var(--ease-out),
+              color var(--duration-base) var(--ease-out);
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: clamp(var(--text-4xl), 6vw, var(--text-6xl)); }
+h2 { font-size: clamp(var(--text-3xl), 4vw, var(--text-5xl)); }
+h3 { font-size: var(--text-2xl); }
+h4 { font-size: var(--text-xl); }
+
+p { max-width: 65ch; }
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+a:hover { color: var(--color-accent-dark); }
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.section {
+  padding-block: clamp(var(--space-16), 10vw, var(--space-32));
+}
+
+.section-alt {
+  background: var(--color-bg-alt);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link for accessibility */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-4);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  z-index: 9999;
+  transition: top var(--duration-base) var(--ease-out);
+}
+.skip-link:focus { top: var(--space-4); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-base);
+  border-radius: var(--radius-md);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--duration-base) var(--ease-out);
+  text-decoration: none;
+  line-height: 1;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+  color: var(--color-text-inverse);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-accent {
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+.btn-accent:hover {
+  background: var(--color-accent-dark);
+  color: var(--color-text-inverse);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: transparent;
+}
+.btn-outline:hover {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+/* ---- Additional button variants ---- */
+.btn-sm {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.btn-lg {
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--text-lg);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   GINO'S BISTRO & BAR PREMIUM EXTENSIONS
+   ============================================================ */
+
+/* Glassmorphism Navigation */
+.site-header {
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  background: rgba(253, 251, 247, 0.85) !important;
+  border-bottom: 1px solid rgba(45, 19, 20, 0.08) !important;
+}
+
+:root.theme-dark .site-header,
+@media (prefers-color-scheme: dark) {
+  :root:not(.theme-light) .site-header {
+    background: rgba(18, 9, 10, 0.85) !important;
+    border-bottom: 1px solid rgba(234, 226, 214, 0.08) !important;
+  }
+}
+
+/* Custom luxury dark mode variables */
+:root.theme-dark[data-preset="luxury"] {
+  --color-bg: #12090a;
+  --color-bg-alt: #1d1011;
+  --color-bg-dark: #080404;
+  --color-text: #eae3e3;
+  --color-text-muted: #a39596;
+  --color-text-inverse: #12090a;
+  --color-border: #2c1a1b;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-preset="luxury"] .theme-system,
+  html[data-preset="luxury"]:root:not(.theme-light):not(.theme-dark) {
+    --color-bg: #12090a;
+    --color-bg-alt: #1d1011;
+    --color-bg-dark: #080404;
+    --color-text: #eae3e3;
+    --color-text-muted: #a39596;
+    --color-text-inverse: #12090a;
+    --color-border: #2c1a1b;
+  }
+}
+
+/* High-contrast and gold accents */
+.btn-accent {
+  background: var(--color-accent) !important;
+  color: #12090a !important;
+  border: 1px solid var(--color-accent-dark) !important;
+  box-shadow: 0 4px 14px rgba(223, 177, 91, 0.25);
+}
+.btn-accent:hover {
+  background: #f0c978 !important; /* Slightly lighter gold */
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 20px rgba(223, 177, 91, 0.4);
+}
+
+.btn-primary {
+  background: var(--color-primary) !important;
+  border: 1px solid var(--color-primary-dark) !important;
+}
+.btn-primary:hover {
+  background: var(--color-primary-light) !important;
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Card hover glow and micro-animations */
+.card-hover-effect {
+  transition: all var(--duration-base) var(--ease-out);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+.card-hover-effect:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-accent);
+}
+
+/* Menu Page Components */
+.menu-tab-container {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-12);
+  flex-wrap: wrap;
+}
+
+.menu-tab-btn {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  padding: var(--space-3) var(--space-6);
+  font-family: var(--font-body);
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--duration-base) var(--ease-out);
+}
+.menu-tab-btn:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  background: var(--color-bg-alt);
+}
+.menu-tab-btn.active {
+  background: var(--color-primary);
+  color: var(--color-text-inverse) !important;
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+
+/* Crawlable Grid */
+.menu-category-section {
+  display: none;
+}
+.menu-category-section.active {
+  display: block;
+  animation: fadeIn 0.4s var(--ease-out);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+@media (min-width: 768px) {
+  .menu-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.menu-item-card {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.menu-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+.menu-item-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.menu-item-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.menu-item-price {
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--color-accent-dark);
+  font-size: var(--text-base);
+}
+
+.menu-item-desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-snug);
+  margin-bottom: var(--space-4);
+}
+
+/* Badges styling */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.05em;
+}
+
+.badge-favorite {
+  background: rgba(223, 177, 91, 0.15);
+  color: var(--color-accent-dark);
+  border: 1px solid rgba(223, 177, 91, 0.3);
+}
+
+.badge-veg {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* Visual Highlights */
+.glow-gold {
+  box-shadow: 0 0 25px rgba(223, 177, 91, 0.15);
+}
+
+.bistro-vibe-pill {
+  display: inline-block;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  padding: var(--space-1) var(--space-4);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-4);
+}
+

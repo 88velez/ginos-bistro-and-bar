@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FeatureGrid from "../components/FeatureGrid.astro";
+import CTABanner from "../components/CTABanner.astro";
+
+const services = [
+  { title: "Service One", description: "Detailed description of this service. What's included? What's the benefit?", href: "#service-one" },
+  { title: "Service Two", description: "Detailed description. Bullet points work great here in real content.", href: "#service-two" },
+  { title: "Service Three", description: "Detailed description. Speak to customer outcomes, not features.", href: "#service-three" },
+  { title: "Service Four", description: "Detailed description.", href: "#service-four" },
+];
+---
+
+<BaseLayout title="Services" description="A complete list of services we offer.">
+  <section class="section">
+    <div class="container">
+      <h1>Our services</h1>
+      <p class="lead">A brief intro about your range of services and approach.</p>
+    </div>
+  </section>
+  <FeatureGrid features={services} columns={2} />
+  <CTABanner />
+</BaseLayout>
+
+<style>
+  h1 { color: var(--color-primary); margin-bottom: var(--space-4); }
+  .lead {
+    font-size: var(--text-xl);
+    color: var(--color-text-muted);
+    max-width: 60ch;
+  }
+</style>

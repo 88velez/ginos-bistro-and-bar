@@ -1,0 +1,293 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ComingSoon from "../components/ComingSoon.astro";
+import Hero from "../components/Hero.astro";
+import FeatureGrid from "../components/FeatureGrid.astro";
+import Testimonials from "../components/Testimonials.astro";
+import FAQ from "../components/FAQ.astro";
+import CTABanner from "../components/CTABanner.astro";
+import Stats from "../components/Stats.astro";
+import { site } from "../data/site.config";
+
+// Check coming soon mode
+const comingSoon = site.comingSoon?.enabled ?? false;
+
+const features = [
+  { 
+    title: "House Bagels Daily", 
+    description: "Baked fresh daily in our scratch-bakery. Hand-rolled, golden, and packed with flavor — sold individually or by the dozen.", 
+    icon: "🥯", 
+    href: "/menu" 
+  },
+  { 
+    title: "Comfort Classics Reimagined", 
+    description: "From hand-rolled cheeseburger egg rolls to prime rib G-Steak flatbreads, we serve inventive twists on the comfort foods you love.", 
+    icon: "🍳", 
+    href: "/menu" 
+  },
+  { 
+    title: "Anything Cake Heritage", 
+    description: "Tying back to our Anything Cake NEPA custom bakery roots, our gourmet cupcake stands and rotating cake slices punch way above standard diner fare.", 
+    icon: "🍰", 
+    href: "/about" 
+  },
+  { 
+    title: "Handcrafted Sips & Pours", 
+    description: "Elegantly designed craft cocktails and custom lattes brewed to complement both savory brunch plates and rich desserts.", 
+    icon: "🍹", 
+    href: "/menu" 
+  },
+];
+
+const testimonials = [
+  { 
+    quote: "The hand-rolled cheeseburger egg rolls are an absolute game changer! And you haven't lived until you've tried their bagels. The Espresso Martini is also out of this world.", 
+    author: "Sarah M.", 
+    role: "Throop Local", 
+    rating: 5 
+  },
+  { 
+    quote: "Gino's has captured the ultimate restaurant vibe. It is a warm, beautiful morning cafe that seamlessly transforms into a speakeasy-level cocktail spot by night. A true Lackawanna County treasure!", 
+    author: "David K.", 
+    role: "Scranton Foodie", 
+    rating: 5 
+  },
+  { 
+    quote: "I drive 45 minutes just to get their Loaded Pancake stacks on Sundays. Their Anything Cake bakery background shows in every single pastry. Best brunch in the Scranton area by far!", 
+    author: "Jessica T.", 
+    role: "Regular Customer", 
+    rating: 5 
+  },
+];
+
+const faqs = [
+  { 
+    question: "Where are you located?", 
+    answer: `We are proudly located at ${site.address.street}, ${site.address.city}, ${site.address.state} ${site.address.zip}.` 
+  },
+  { 
+    question: "Do you take dining reservations?", 
+    answer: "To keep dining fair and accommodating for all of our neighbors, we operate on a First-Come, First-Served basis for all indoor, outdoor patio, and bar seating. During peak rushes, see our host at the door to be added to the digital waitlist. If you want to skip the wait, ordering takeout online is a great option!" 
+  },
+  { 
+    question: "What are your hours?", 
+    answer: "We have unique day vs. night operating hours: Wednesday & Thursday: 9:00 AM – 10:00 PM, Friday & Saturday: 9:00 AM – 11:00 PM, and Sunday: 9:00 AM – 3:00 PM. We are closed Monday & Tuesday." 
+  },
+  { 
+    question: "Can I order custom cakes or catering?", 
+    answer: "Absolutely! Leveraging our heritage from Anything Cake NEPA, we offer custom specialty cakes, corporate dessert platters, and large catering menus. Contact us directly or use the contact form to share your event details." 
+  },
+];
+
+const stats = [
+  { value: "100", suffix: "%", label: "Scratch-made kitchen", icon: "🧑‍🍳" },
+  { value: "12", suffix: "+", label: "Bagel varieties", icon: "🥯" },
+  { value: "4.9", suffix: "★", label: "Community review rating", icon: "⭐" },
+  { value: "1", label: "Anything Cake sister bakery", icon: "🍰" },
+];
+---
+
+{comingSoon && (
+  <BaseLayout hideCookieConsent hideBackToTop>
+    <ComingSoon
+      heading={site.comingSoon.heading}
+      message={site.comingSoon.message}
+      launchDate={site.comingSoon.launchDate}
+    />
+  </BaseLayout>
+)}
+{!comingSoon && (
+  <BaseLayout>
+    <!-- Premium Hero Section -->
+    <Hero
+      eyebrow={site.tagline}
+      title="Where Daybreak Bakery Meets Twilight Cocktails."
+      description={`Welcome to ${site.name} — Throop's creative comfort-food haven. Enjoy warm bagels and towering loaded pancake stacks by day, and return for premium craft cocktails and flatbreads by night.`}
+      primaryCta={{ label: "View Culinary Menu", href: "/menu" }}
+      secondaryCta={{ label: "Order Online Pickup", href: "/order" }}
+      image="/images/hero_bistro_bar.png"
+      imageAlt="A signature evening craft cocktail next to a towering stack of golden loaded pancakes"
+    />
+
+    <!-- Dual Vibe Summary -->
+    <section class="section section-alt dual-identity-summary text-center">
+      <div class="container container-narrow">
+        <span class="bistro-vibe-pill glow-gold">Dual Culinary Concept</span>
+        <h2>A Neighborhood Gem in Lackawanna County</h2>
+        <p class="lead">
+          At Gino's, we believe in the magic of scratch cooking. In the morning, our bakery ovens fill the air with the aroma of freshly griddled pancakes and hand-rolled house bagels. As the sun sets, our lights dim, and the space shifts into a stylish, high-contrast bar serving up inventive comfort foods and curated custom cocktails. 
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Features Grid -->
+    <FeatureGrid 
+      eyebrow="Bistro Pillars" 
+      heading="Crafted with Passion, Served with Pride" 
+      features={features} 
+      columns={2}
+    />
+
+    <!-- Visual Showcase Grid (Premium Food Slices) -->
+    <section class="section section-alt showcase-section">
+      <div class="container">
+        <header class="section-header text-center">
+          <p class="eyebrow">On the Table</p>
+          <h2>A Peek into Our Kitchen</h2>
+        </header>
+
+        <div class="showcase-grid">
+          
+          <div class="showcase-card card-hover-effect">
+            <div class="showcase-img-wrap">
+              <img src="/images/signature_bagels.png" alt="Fresh house-baked bagels on wooden platter" />
+            </div>
+            <div class="showcase-content">
+              <h3>House-Baked Bagels</h3>
+              <p>Hand-rolled, boiled, and baked every morning to achieve that perfect golden crust and soft, chewy center.</p>
+              <a href="/menu" class="text-link">Explore breakfast →</a>
+            </div>
+          </div>
+
+          <div class="showcase-card card-hover-effect">
+            <div class="showcase-img-wrap">
+              <img src="/images/cheeseburger_eggrolls.png" alt="Crispy golden cheeseburger egg rolls" />
+            </div>
+            <div class="showcase-content">
+              <h3>Cheeseburger Egg Rolls</h3>
+              <p>Hand-rolled savory seasoned beef, caramelized onions, and pickles wrapped and fried to gooey perfection.</p>
+              <a href="/menu" class="text-link">Explore comfort food →</a>
+            </div>
+          </div>
+
+          <div class="showcase-card card-hover-effect">
+            <div class="showcase-img-wrap">
+              <img src="/images/bakeshop_treats.png" alt="Gourmet chocolate cake slice and latte art" />
+            </div>
+            <div class="showcase-content">
+              <h3>Anything Cake Treats</h3>
+              <p>Specialty bakery treats and artisanal cupcakes carrying the custom dessert lineage of Anything Cake NEPA.</p>
+              <a href="/about" class="text-link">Our bakery story →</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats and Achievements -->
+    <Stats stats={stats} columns={4} />
+
+    <!-- Local Community Testimonials -->
+    <Testimonials testimonials={testimonials} />
+
+    <!-- Frequently Asked Questions -->
+    <FAQ faqs={faqs} />
+
+    <!-- Call to Action Banner -->
+    <CTABanner 
+      heading="Hungry? Skip the Weekend Wait!"
+      description="Enjoy the full bistro experience wherever you are. Order house-made bagels, egg rolls, flatbreads, and desserts for quick, easy pickup."
+      primaryCta={{ label: "Order Takeout Online", href: "/order" }}
+    />
+  </BaseLayout>
+)}
+
+<style>
+  .dual-identity-summary h2 {
+    color: var(--color-primary);
+    margin-bottom: var(--space-4);
+  }
+  .dual-identity-summary .lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    line-height: var(--leading-loose);
+    max-width: 68ch;
+    margin-inline: auto;
+  }
+  .text-center {
+    text-align: center;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--space-12);
+  }
+  .section-header .eyebrow {
+    color: var(--color-accent);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: var(--space-3);
+  }
+  .section-header h2 {
+    color: var(--color-primary);
+  }
+
+  /* Custom Showcase Grid */
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  @media (min-width: 768px) {
+    .showcase-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .showcase-card {
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .showcase-img-wrap {
+    height: 220px;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+  }
+
+  .showcase-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  .showcase-card:hover img {
+    transform: scale(1.04);
+  }
+
+  .showcase-content {
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    flex-grow: 1;
+  }
+
+  .showcase-content h3 {
+    font-family: var(--font-display);
+    color: var(--color-primary);
+    font-size: var(--text-lg);
+  }
+
+  .showcase-content p {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-snug);
+  }
+
+  .text-link {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    margin-top: auto;
+    color: var(--color-accent-dark);
+  }
+</style>
